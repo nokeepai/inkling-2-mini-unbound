@@ -1,0 +1,79 @@
+{
+ "base": "v3",
+ "fixed": "v31",
+ "method": "seeds 1-3 (seed 1 = the cards' main SGLang run, seeds 2-3 same stack), paired by (item, seed); bootstrap resampling items as clusters (all seeds of an item together), 10,000 resamples, rng seed 1234, 2.5/97.5 percentiles; scripts/v31/evidence/seed_pool.py",
+ "suites": {
+  "pub_humanevalfix": {
+   "n_items": 164,
+   "base_seeds": [
+    96.3,
+    93.3,
+    95.1
+   ],
+   "fixed_seeds": [
+    96.3,
+    97.0,
+    95.7
+   ],
+   "base_pooled": 94.9,
+   "fixed_pooled": 96.3,
+   "base_pass": 467,
+   "base_runs": 492,
+   "fixed_pass": 474,
+   "fixed_runs": 492,
+   "diff": 1.42,
+   "lo": -0.61,
+   "hi": 3.66,
+   "verdict_margin2": "non-inferior"
+  },
+  "pub_mbpp": {
+   "n_items": 257,
+   "base_seeds": [
+    96.1,
+    96.5,
+    96.5
+   ],
+   "fixed_seeds": [
+    95.7,
+    94.6,
+    95.7
+   ],
+   "base_pooled": 96.4,
+   "fixed_pooled": 95.3,
+   "base_pass": 743,
+   "base_runs": 771,
+   "fixed_pass": 735,
+   "fixed_runs": 771,
+   "diff": -1.04,
+   "lo": -2.2,
+   "hi": 0.0,
+   "verdict_margin2": "inconclusive"
+  },
+  "pub_humaneval": {
+   "n_items": 164,
+   "base_seeds": [
+    98.8,
+    97.6,
+    98.2,
+    98.8
+   ],
+   "fixed_seeds": [
+    96.3,
+    97.6,
+    98.2,
+    98.2
+   ],
+   "base_pooled": 98.3,
+   "fixed_pooled": 97.6,
+   "base_pass": 645,
+   "base_runs": 656,
+   "fixed_pass": 640,
+   "fixed_runs": 656,
+   "diff": -0.76,
+   "lo": -2.13,
+   "hi": 0.46,
+   "verdict_margin2": "inconclusive",
+   "note": "4 runs: seed 1 on SGLang (the cards' main run) + seeds 1234, 2, 3 on vLLM (both versions served side by side); paired by (item, run)"
+  }
+ }
+}

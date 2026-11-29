@@ -209,6 +209,13 @@ def sample_cfg(px: Proxy, body: dict[str, Any]) -> ro.SampleCfg:
                         thinking=on, force_answer_after_cap=True)
 
 
+def request_knobs(body: dict[str, Any]) -> dict[str, Any]:
+    """Sampler fields Tinker can honour besides temperature. top_k: -1 (or 0, vLLM's "off") disables it.
+    min_p and the penalties have no Tinker equivalent and are not read."""
+    top_k = int(body.get("top_k") or -1)
+    return {"top_p": float(body.get("top_p", 1.0)), "seed": body.get("seed"), "top_k": top_k if top_k > 0 else -1}
+
+
 def check_context(prompt: list[int], cfg: ro.SampleCfg) -> None:
     need = len(prompt) + cfg.think_cap + cfg.answer_cap + 8
     if need > lc.CONTEXT_LIMIT:
@@ -252,12 +259,12 @@ async def with_retry(px: Proxy, call: Callable[[], Awaitable[Any]]) -> Any:
 
 
 async def sample_once(px: Proxy, tokens: list[int], max_tokens: int, stop: list[int], temperature: float,
-                      top_p: float, seed: int | None) -> tuple[list[int], str]:
-    """One n=1 sample; mirrors rollout._sample (paid pre-check/record) and adds top_p and the request seed."""
+                      top_p: float, seed: int | None, top_k: int = -1) -> tuple[list[int], str]:
+    """One n=1 sample; mirrors rollout._sample (paid pre-check/record) and adds top_p, top_k and the request seed."""
     import tinker
 
     params = tinker.SamplingParams(max_tokens=max_tokens, temperature=temperature, stop=stop, top_p=top_p,
-                                   seed=seed if px.cfg.pass_seed else None)
+                                   top_k=top_k, seed=seed if px.cfg.pass_seed else None)
     lc.paid_precheck(lc.paid_cost(prefill=len(tokens), sample=max_tokens))
 
     async def call() -> Any:
@@ -273,7 +280,7 @@ async def think_stage(px: Proxy, prompt: list[int], cfg: ro.SampleCfg, knobs: di
     # +2: the model samples its own <|message_model|><|content_thinking|> header; the pods' client counts
     # only thinking text against the cap, so the header must not eat into it (the lab's think_cap does).
     toks, stop = await sample_once(px, prompt, cfg.think_cap + 2, [ro.END_MESSAGE], cfg.temperature,
-                                   knobs["top_p"], knobs["seed"])
+                                   knobs["top_p"], knobs["seed"], knobs["top_k"])
     toks, cut = cut_at_cap(toks, ro.CONTENT_THINKING, None, cfg.think_cap)
     cap_hit = cut or (stop == "length" and ro.END_MESSAGE not in toks)
     if not cap_hit and (not toks or toks[-1] != ro.END_MESSAGE):
@@ -287,7 +294,7 @@ async def answer_stage(px: Proxy, context: list[int], header_done: bool, cfg: ro
     allowance = 0 if header_done else 2  # same reasoning as think_stage, for <|message_model|><|content_text|>
     seed = None if knobs["seed"] is None else knobs["seed"] + seed_offset
     toks, stop = await sample_once(px, context, cfg.answer_cap + allowance, [ro.END_SAMPLING],
-                                   cfg.temperature, knobs["top_p"], seed)
+                                   cfg.temperature, knobs["top_p"], seed, knobs["top_k"])
     start = ro.CONTENT_TEXT if header_done else None
     toks, cut = cut_at_cap(toks, ro.CONTENT_TEXT, start, cfg.answer_cap)
     ended = ro.END_SAMPLING in toks or ro.END_MESSAGE in toks
@@ -403,7 +410,7 @@ async def stream_work(request: Any, work: Awaitable[list[bytes]]) -> Any:
 
 async def run_chat(px: Proxy, body: dict[str, Any], prompt: list[int], cfg: ro.SampleCfg,
                    chat: ro.Chat) -> tuple[Reply, str, str]:
-    knobs = {"top_p": float(body.get("top_p", 1.0)), "seed": body.get("seed")}
+    knobs = request_knobs(body)
     t0 = time.time()
     try:
         async with px.sem:
@@ -462,7 +469,7 @@ def forced_tokens(px: Proxy, prompt_text: str) -> list[int]:
 
 
 async def run_completion(px: Proxy, body: dict[str, Any], tokens: list[int], cap: int) -> tuple[str, int, str]:
-    knobs = {"top_p": float(body.get("top_p", 1.0)), "seed": body.get("seed")}
+    knobs = request_knobs(body)
     cfg = ro.SampleCfg(answer_cap=cap, temperature=float(body.get("temperature", 0.6)))
     header_done = bool(tokens) and tokens[-1] == ro.CONTENT_TEXT
     t0 = time.time()

@@ -1,0 +1,59 @@
+{
+ "_schema": "Drift from stock, one entry per model, all measured by the same method (see 'method'). models.<key>: null while the run is pending; {\"reference\": true} for stock; otherwise {\"kld\": mean KL divergence, \"kld_pm\": its ± from llama-perplexity, \"top1\": same-top-token %, \"ppl\": mean perplexity on the slice (optional), \"q8_sha256\": first 16 hex of the Q8_0 file measured (optional, to catch picking the wrong file)}. Keys: stock, prime, v1, v2, v21, v3, prime11 (Prime v1.1), v31 (Unbound v3.1). For prime11 and v31 two more fields are REQUIRED or collect_v31.py refuses the entry: \"file\" (the exact Q8_0 file measured, which must be <names.prime_gguf_prefix|unbound_gguf_prefix>-Q8_0.gguf) and \"q8_sha256\" (at least the first 16 hex digits; must differ from every other model's). collect_v31.py turns these into drift.kld_<key> / drift.ppl_<key>; a null entry renders as 'run in progress' while drift.kld_<key> is listed in values.json meta.in_progress.",
+ "method": "llama-perplexity --kl-divergence on a fixed wikitext-2 test slice (context 512, 40 chunks), each model's Q8_0 GGUF against the official stock Q8_0",
+ "models": {
+  "stock": {
+   "reference": true,
+   "ppl": 6.734
+  },
+  "prime": {
+   "kld": 0.004928,
+   "kld_pm": 0.000146,
+   "top1": 96.84,
+   "ppl": 6.745
+  },
+  "v1": {
+   "kld": 0.01157,
+   "kld_pm": 0.000304,
+   "top1": 95.39,
+   "q8_sha256": "d85d74cd",
+   "ppl": 6.771
+  },
+  "v2": {
+   "kld": 0.037977,
+   "kld_pm": 0.00071,
+   "top1": 94.549,
+   "ppl": 7.123,
+   "q8_sha256": "60c43f25b64930d7"
+  },
+  "v21": {
+   "kld": 0.048836,
+   "kld_pm": 0.000479,
+   "top1": 94.324,
+   "ppl": 7.246,
+   "q8_sha256": "f720cb1645ef6304"
+  },
+  "v3": {
+   "kld": 0.051909,
+   "kld_pm": 0.000505,
+   "top1": 94.167,
+   "ppl": 7.248
+  },
+  "prime11": {
+   "kld": 0.006515,
+   "kld_pm": 0.000143,
+   "top1": 96.255,
+   "ppl": 6.764,
+   "file": "Inkling-2-Mini-Prime-v1.1-Q8_0.gguf",
+   "q8_sha256": "13bbc515019cae09"
+  },
+  "v31": {
+   "kld": 0.053525,
+   "kld_pm": 0.000621,
+   "top1": 93.755,
+   "ppl": 7.284,
+   "file": "Inkling-2-Mini-Unbound-v3.1-Q8_0.gguf",
+   "q8_sha256": "89f94de2e4ba90e0"
+  }
+ }
+}

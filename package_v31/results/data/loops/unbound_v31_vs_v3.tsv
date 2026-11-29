@@ -1,0 +1,59 @@
+section	group	metric	better	n_paired	v3	v31	diff_pts	lo_pts	hi_pts	p	verdict
+loop_pool	all/all	loop	lower	1280	0.03438	0.0125	-2.188	-3.125	-1.25	4.256e-06	non-inferior, better
+loop_pool	all/all	think_cap_hit	lower	1280	0.01094	0.007031	-0.3906	-0.9375	0.1562	0.2668	non-inferior
+loop_pool	all/all	text_loop	lower	1280	0.03438	0.01172	-2.266	-3.203	-1.328	1.084e-06	non-inferior, better
+loop_pool	all/loop_prone	loop	lower	88	0.4432	0.1364	-30.68	-40.91	-20.45	1.118e-07	non-inferior, better
+loop_pool	all/loop_prone	think_cap_hit	lower	88	0.1591	0.06818	-9.091	-15.91	-2.273	0.02148	non-inferior, better
+loop_pool	all/loop_prone	text_loop	lower	88	0.4432	0.1364	-30.68	-40.91	-20.45	1.118e-07	non-inferior, better
+loop_pool	all/cat:build_plan	loop	lower	96	0.01042	0	-1.042	-3.125	-0	1	non-inferior
+loop_pool	all/cat:code_q	loop	lower	192	0	0	0	-0	-0	1	non-inferior
+loop_pool	all/cat:code_write	loop	lower	320	0.02813	0.025	-0.3125	-1.875	1.25	1	non-inferior
+loop_pool	all/cat:creative	loop	lower	72	0.2083	0.05556	-15.28	-25	-6.944	0.003418	non-inferior, better
+loop_pool	all/cat:everyday	loop	lower	480	0.03958	0.008333	-3.125	-4.792	-1.458	0.0002747	non-inferior, better
+loop_pool	all/cat:reasoning	loop	lower	120	0	0	0	-0	-0	1	non-inferior
+loop_pool	t06/all	loop	lower	640	0.0375	0.01719	-2.031	-3.438	-0.625	0.007197	non-inferior, better
+loop_pool	t06/all	think_cap_hit	lower	640	0.01094	0.009375	-0.1562	-0.9375	0.625	1	non-inferior
+loop_pool	t06/all	text_loop	lower	640	0.0375	0.01562	-2.188	-3.594	-0.9375	0.002577	non-inferior, better
+loop_pool	t06/loop_prone	loop	lower	44	0.5	0.1818	-31.82	-47.73	-15.91	0.0005188	non-inferior, better
+loop_pool	t06/loop_prone	think_cap_hit	lower	44	0.1591	0.09091	-6.818	-15.97	2.273	0.375	inconclusive
+loop_pool	t06/loop_prone	text_loop	lower	44	0.5	0.1818	-31.82	-47.73	-15.91	0.0005188	non-inferior, better
+loop_pool	t06/cat:build_plan	loop	lower	48	0.02083	0	-2.083	-6.25	-0	1	non-inferior
+loop_pool	t06/cat:code_q	loop	lower	96	0	0	0	-0	-0	1	non-inferior
+loop_pool	t06/cat:code_write	loop	lower	160	0.025	0.03125	0.625	-1.25	3.125	1	inconclusive
+loop_pool	t06/cat:creative	loop	lower	36	0.1944	0.1111	-8.333	-19.44	2.778	0.375	inconclusive
+loop_pool	t06/cat:everyday	loop	lower	240	0.05	0.008333	-4.167	-7.083	-1.667	0.006348	non-inferior, better
+loop_pool	t06/cat:reasoning	loop	lower	60	0	0	0	-0	-0	1	non-inferior
+loop_pool	t10/all	loop	lower	640	0.03125	0.007812	-2.344	-3.594	-1.094	0.0002747	non-inferior, better
+loop_pool	t10/all	think_cap_hit	lower	640	0.01094	0.004687	-0.625	-1.406	-0	0.2188	non-inferior
+loop_pool	t10/all	text_loop	lower	640	0.03125	0.007812	-2.344	-3.594	-1.094	0.0002747	non-inferior, better
+loop_pool	t10/loop_prone	loop	lower	44	0.3864	0.09091	-29.55	-43.18	-15.91	0.0002441	non-inferior, better
+loop_pool	t10/loop_prone	think_cap_hit	lower	44	0.1591	0.04545	-11.36	-22.73	-2.273	0.0625	non-inferior, better
+loop_pool	t10/loop_prone	text_loop	lower	44	0.3864	0.09091	-29.55	-43.18	-15.91	0.0002441	non-inferior, better
+loop_pool	t10/cat:build_plan	loop	lower	48	0	0	0	-0	-0	1	non-inferior
+loop_pool	t10/cat:code_q	loop	lower	96	0	0	0	-0	-0	1	non-inferior
+loop_pool	t10/cat:code_write	loop	lower	160	0.03125	0.01875	-1.25	-3.75	1.25	0.625	non-inferior
+loop_pool	t10/cat:creative	loop	lower	36	0.2222	0	-22.22	-36.11	-8.333	0.007812	non-inferior, better
+loop_pool	t10/cat:everyday	loop	lower	240	0.02917	0.008333	-2.083	-4.167	-0.4167	0.0625	non-inferior, better
+loop_pool	t10/cat:reasoning	loop	lower	60	0	0	0	-0	-0	1	non-inferior
+sessions	all	tool_repeat	lower	20	0	0	0	-0	-0	1	non-inferior
+sessions	all	any_turn_loop	lower	20	0	0	0	-0	-0	1	non-inferior
+sessions	all	think_cap_stop	lower	20	0	0	0	-0	-0	1	non-inferior
+sessions	all	solved	higher	20	1	1	0	0	0	1	non-inferior
+sessions	config:t06	tool_repeat	lower	10	0	0	0	-0	-0	1	non-inferior
+sessions	config:t06	any_turn_loop	lower	10	0	0	0	-0	-0	1	non-inferior
+sessions	config:t06	think_cap_stop	lower	10	0	0	0	-0	-0	1	non-inferior
+sessions	config:t06	solved	higher	10	1	1	0	0	0	1	non-inferior
+sessions	config:t10	tool_repeat	lower	10	0	0	0	-0	-0	1	non-inferior
+sessions	config:t10	any_turn_loop	lower	10	0	0	0	-0	-0	1	non-inferior
+sessions	config:t10	think_cap_stop	lower	10	0	0	0	-0	-0	1	non-inferior
+sessions	config:t10	solved	higher	10	1	1	0	0	0	1	non-inferior
+sessions	prefill:30000	tool_repeat	lower	20	0	0	0	-0	-0	1	non-inferior
+sessions	prefill:30000	any_turn_loop	lower	20	0	0	0	-0	-0	1	non-inferior
+sessions	prefill:30000	think_cap_stop	lower	20	0	0	0	-0	-0	1	non-inferior
+sessions	prefill:30000	solved	higher	20	1	1	0	0	0	1	non-inferior
+agent_hard_noforce	all	solved	higher	30	1	1	0	0	0	1	non-inferior
+agent_hard_noforce	all	any_loop	lower	30	0	0	0	-0	-0	1	non-inferior
+agent_hard_noforce	t06	solved	higher	15	1	1	0	0	0	1	non-inferior
+agent_hard_noforce	t06	any_loop	lower	15	0	0	0	-0	-0	1	non-inferior
+agent_hard_noforce	t10	solved	higher	15	1	1	0	0	0	1	non-inferior
+agent_hard_noforce	t10	any_loop	lower	15	0	0	0	-0	-0	1	non-inferior

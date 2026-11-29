@@ -281,8 +281,43 @@ def check_turns_system_row() -> None:
     assert all(t in req for t in row["turns"]) and req.rstrip().endswith(row["turns"][-1])
 
 
+def check_v31_mix() -> None:
+    """v3.1 loop rows: drawn by their `mix` share, judged by their own category, text-loop term only
+    where --text-loop-cats names them; rows without `mix` batch exactly as before (same rng draws)."""
+    wide = [{"id": f"q{i}", "category": "qa"} for i in range(20)] + \
+           [{"id": f"d{i}", "category": "debug"} for i in range(20)]
+    loop = [{"id": f"L{i}", "category": "qa", "mix": "loop", "think_only": True} for i in range(20)]
+    b = tr.pick_batch(random.Random(1), wide + loop, 32, {"loop": 13 / 32, "debug": 10 / 32, "qa": 9 / 32})
+    assert sum(r.get("mix") == "loop" for r in b) == 13 and sum(r["id"][0] == "q" for r in b) == 9
+    assert len(b) == 32 and len({r["id"] for r in b}) == 32
+    old = tr.pick_batch(random.Random(2), wide, 16, {"debug": 0.5})
+    assert [r["id"] for r in old] == [r["id"] for r in tr.pick_batch(random.Random(2), wide + loop, 16,
+                                                                      {"debug": 0.5, "loop": 0.0})]
+    args = argparse.Namespace(think_cap=4096, answer_cap=8192, no_quality=False, no_loop=True, no_overlong=True,
+                              no_runaway=False, no_length=True, no_brevity=True, brevity_gate=0.7, div=False,
+                              text_loop_cats="loop")
+    rc = tr.reward_cfg(args)
+    assert not tr.group_rcfg(rc, frozenset(), wide[0]).use_text_loop
+    assert tr.group_rcfg(rc, frozenset(), loop[0]).use_text_loop
+    assert not tr.group_rcfg(tr.reward_cfg(argparse.Namespace(**{**vars(args), "text_loop_cats": ""})),
+                             frozenset(), loop[0]).use_text_loop
+    para = " ".join(f"w{i}" for i in range(32))
+    rep = rw.Sample("qa", para + " a " + para + " b " + para, "fine answer", 300, 5, False, False)
+    ok = rw.Sample("qa", "short", "fine answer", 10, 5, False, False)
+    t = rw.score_group([rep, ok], tr.group_rcfg(rc, frozenset(), loop[0]), lambda _s: 0.8)
+    assert abs(t[0].total + 0.2) < 1e-9 and t[1].total == 0.8, [x.total for x in t]
+    t = rw.score_group([rep, ok], tr.group_rcfg(rc, frozenset(), wide[0]), lambda _s: 0.8)
+    assert t[0].total == t[1].total == 0.8  # w18 recipe: a finished text loop is not penalised
+    groups = [(loop[0] | {"effort": 0.9}, [], [rep, ok], rw.score_group([rep, ok], tr.group_rcfg(
+        rc, frozenset(), loop[0]), lambda _s: 0.8))]
+    m = tr.step_metrics(groups, 1)
+    assert m["mix"]["loop"]["text_loop"] == 0.5 and m["mix"]["loop"]["n"] == 2, m["mix"]
+    print("v3.1 mix checks passed")
+
+
 def main() -> None:
     ba._checks()
+    check_v31_mix()
     judge._checks()
     check_anchor_update()
     check_judge_handling()

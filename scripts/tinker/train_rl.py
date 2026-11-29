@@ -90,7 +90,14 @@ def reward_cfg(args: argparse.Namespace) -> rw.RewardConfig:
         use_quality=not args.no_quality, use_loop=not args.no_loop,
         use_overlong=not args.no_overlong, use_runaway=not args.no_runaway,
         use_length=not args.no_length, use_brevity=not args.no_brevity,
-        brevity_gate=args.brevity_gate, use_diversity=args.div)
+        brevity_gate=args.brevity_gate, use_diversity=args.div,
+        text_loop_cats=tuple(c for c in args.text_loop_cats.split(",") if c))
+
+
+def mix_key(row: dict[str, Any]) -> str:
+    """Batch group of a row: its `mix` field (v3.1 loop rows: "loop") or else its category. Rows keep
+    their reward category, so a loop-pool Q&A row is judged like any Q&A row but drawn by its own share."""
+    return row.get("mix") or row["category"]
 
 
 async def collect(sc: Any, renderer: Any, tok: Any, batch: list[dict[str, Any]],
@@ -106,8 +113,12 @@ async def collect(sc: Any, renderer: Any, tok: Any, batch: list[dict[str, Any]],
         # lower efforts supply the first signal; each group keeps one effort so advantages
         # stay comparable.
         base = dataclasses.replace(scfg, effort=random.choice(efforts)) if efforts else scfg
+        # think_only rows (v3.1 loop pool) always think: their loops live in the thinking.
         cfg = dataclasses.replace(base, thinking=False) \
-            if "turns" not in row and random.random() < off_frac else base
+            if "turns" not in row and not row.get("think_only") and random.random() < off_frac else base
+        # v3.1 loop rows carry their own temperature: users' loops show at 0.6, rarely at 1.0.
+        if row.get("temperature") is not None:
+            cfg = dataclasses.replace(cfg, temperature=float(row["temperature"]))
         row = {**row, "effort": cfg.effort if cfg.thinking else 0.0}
         prompt, request = await prompt_and_request(sc, renderer, tok, row, cfg, sem)
         ro.assert_context(prompt, cfg)
@@ -150,6 +161,8 @@ def group_rcfg(rcfg: rw.RewardConfig, brevity_cats: frozenset[str],
                row: dict[str, Any]) -> rw.RewardConfig:
     # Shorter-thinking bonus only where quality is checked objectively (tests, gold
     # answers): elsewhere it collapsed thinking in W1 because a judge cannot see depth.
+    if rcfg.text_loop_cats and (mix_key(row) in rcfg.text_loop_cats or row["category"] in rcfg.text_loop_cats):
+        rcfg = dataclasses.replace(rcfg, use_text_loop=True)
     return rcfg if not brevity_cats or row["category"] in brevity_cats \
         else dataclasses.replace(rcfg, use_brevity=False)
 
@@ -283,6 +296,18 @@ def step_metrics(groups: list[tuple], n_kept: int) -> dict[str, Any]:
     dbg9 = [s for g in groups if g[0]["category"] == "debug" and g[0].get("effort", 0) >= 0.85 for s in g[2]]
     m["debug_e09_cap"] = round(sum(s.think_cap_hit for s in dbg9) / len(dbg9), 3) if dbg9 else None
     m["debug_e09_n"] = len(dbg9)
+    if any(g[0].get("mix") for g in groups):  # v3.1: the loop pool's own numbers
+        mix: dict[str, Any] = {}
+        for v in sorted({mix_key(g[0]) for g in groups if g[0].get("mix")}):
+            gs = [g for g in groups if mix_key(g[0]) == v]
+            ts = [t for g in gs for t in g[3]]
+            ss = [s for g in gs for s in g[2]]
+            mix[v] = {"n": len(ss), "reward": round(sum(t.total for t in ts) / len(ts), 3),
+                      "cap_hit": round(sum(s.think_cap_hit for s in ss) / len(ss), 3),
+                      "text_loop": round(sum(bool(t.flags.get("span32x3") or t.flags.get("gram30x20"))
+                                             for t in ts) / len(ts), 3),
+                      "think_tok_mean": round(sum(s.think_tokens for s in ss) / len(ss), 1)}
+        m["mix"] = mix
     return m
 
 
@@ -320,8 +345,8 @@ def pick_batch(rng: random.Random, rows: list[dict[str, Any]], n: int,
     """n rows, with a fixed share for the named categories and the rest drawn from the others."""
     out: list[dict[str, Any]] = []
     for cat, frac in cat_frac.items():
-        out += rng.sample([r for r in rows if r["category"] == cat], round(frac * n))
-    rest = [r for r in rows if r["category"] not in cat_frac]
+        out += rng.sample([r for r in rows if mix_key(r) == cat], round(frac * n))
+    rest = [r for r in rows if mix_key(r) not in cat_frac]
     return out + rng.sample(rest, n - len(out))
 
 
@@ -594,6 +619,9 @@ def parse() -> argparse.Namespace:
     for t in TERMS[:-1]:
         ap.add_argument(f"--no-{t}", action="store_true")
     ap.add_argument("--div", action="store_true", help="name-diversity penalty (rewards.py)")
+    ap.add_argument("--text-loop-cats", default="",
+                    help="batch groups/categories whose rollouts get -1 for repeated text (not for a bare "
+                         "cap hit); independent of --no-loop. v3.1: loop")
     ap.add_argument("--judge", action="store_true",
                     help="Bison quality for creative/QA/roleplay (shared $ cap, judge.py)")
     add_judge_flags(ap)

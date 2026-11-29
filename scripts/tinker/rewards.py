@@ -29,6 +29,10 @@ class RewardConfig:
     use_brevity: bool = True
     brevity_gate: float = 0.7
     use_diversity: bool = False
+    # v3.1: -1 for repeated text only (span32x3 / gram30x20), never for a bare cap hit, so a loop is
+    # told apart from long thinking. Off unless train_rl turns it on for the rows of --text-loop-cats.
+    use_text_loop: bool = False
+    text_loop_cats: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -87,6 +91,15 @@ def loop_flags(s: Sample) -> dict[str, bool]:
     return {"cap_hit": s.think_cap_hit,
             "span32x3": any(has_repeated_span(w) for w in parts),
             "gram30x20": any(has_frequent_ngram(w) for w in parts)}
+
+
+def text_looped(s: Sample) -> bool:
+    """v3.1 text-loop term: thinking always counts; a creative answer does not, since songs and
+    villanelles repeat lines on purpose."""
+    parts = [WORD_RE.findall(s.thinking)]
+    if s.category != "creative":
+        parts.append(WORD_RE.findall(s.answer))
+    return any(has_repeated_span(w) or has_frequent_ngram(w) for w in parts)
 
 
 def loop_term(s: Sample) -> tuple[float, dict[str, bool]]:
@@ -229,6 +242,8 @@ def score_group(samples: list[Sample], cfg: RewardConfig,
         t.flags["runaway"] = s.answer_runaway
         if cfg.use_loop:
             t.loop = loop
+        elif cfg.use_text_loop and text_looped(s):
+            t.loop = -1.0
         if cfg.use_overlong:
             t.overlong = overlong_term(s.think_tokens, cfg.think_cap, cfg.overlong_start_frac)
         if cfg.use_runaway:
@@ -285,6 +300,15 @@ def _checks() -> None:
     assert dv == [-0.1, 0.0, -0.1, -0.1], dv
     off = score_group([capped], RewardConfig(use_loop=False, use_overlong=False))[0]
     assert off.total == 0.0
+    # Text-loop term: a repeated-span rollout gets -1 whether or not it capped; a bare cap hit stays 0.
+    tl = RewardConfig(use_loop=False, use_overlong=False, use_text_loop=True)
+    looped_cap = Sample("qa", para + " a " + para + " b " + para, "", 4096, 0, True, False)
+    a, b, c2 = score_group([capped, looped_cap, looped], tl)
+    assert c2.loop == -1.0 and b.loop == -1.0 and b.total == -1.0
+    assert a.flags["gram30x20"] or a.flags["span32x3"]  # "loop "*50 also repeats
+    plain_cap = Sample("qa", " ".join(f"t{i}" for i in range(300)), "", 4096, 0, True, False)
+    assert score_group([plain_cap], tl)[0].total == 0.0
+    assert score_group([looped_cap], RewardConfig(use_loop=False, use_overlong=False))[0].total == 0.0
     print("rewards.py checks passed")
 
 

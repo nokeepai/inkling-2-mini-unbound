@@ -132,6 +132,28 @@ for ARM in "$@"; do
            --prompts "$LAB/prompts_train_wide_ctx.jsonl" --prompts-per-step 32
            --cat-frac "debug=0.25,maths=0.125,creative=0.1875,qa=0.15625,roleplay=0.1875,chat=0.09375"
            --anchors "$LAB/anchors/ctx_all.jsonl" --anchor-n 16 --anchor-part answer --anchor-weight 1.0) ;;
+    # W31 (v3.1): continue the shipped Prime add-on (w18_full step 60) on the loop-prone prompts users report
+    # (code/architecture questions, build plans, second-guessing), mixed into the w18 wide file. The `loop` batch
+    # group (rows with mix=loop, scripts/v31/build_train.py) is W31_LOOP_SHARE of each step; the rest keeps w18's
+    # category proportions. Loop rows always think (think_only) and, with W31_TEXT_LOOP=1, get -1 for repeated
+    # text (span32x3/gram30x20) even when they finish: w18's recipe (--no-loop) only scores a 4k cap hit as 0.
+    # Anchors: wide_all only, answer part, as w18 (no new anchors for the loop rows; build_train.py says why).
+    # Trainer state at every save (4.4 GB x 6 = 26 GB of free checkpoint storage).
+    #   ~/.inkling-abl/tinker_lab/.venv/bin/python -I scripts/v31/build_train.py --pools ~/.inkling-abl/v31/pools
+    #   W31_LOOP_SHARE=0.40 scripts/tinker/launch_w4.sh w31
+    w31|w31b)  # w31b: resumes w31 after the storage stop at step 10 (W31_RESUME, W31_STEPS=20, seed 32)
+        MODE=free
+        W31_PROMPTS="${W31_PROMPTS:-$LAB/prompts_train_v31.jsonl}"
+        W31_PPS="${W31_PPS:-32}"
+        [ -f "$W31_PROMPTS" ] || { echo "missing $W31_PROMPTS (run scripts/v31/build_train.py first)"; exit 1; }
+        W31_FRAC="$(python3 -I "$HERE/../v31/build_train.py" --print-cat-frac "${W31_LOOP_SHARE:-0.40}" --n "$W31_PPS")" \
+          || { echo "bad W31_LOOP_SHARE"; exit 1; }
+        TL=(); [ "${W31_TEXT_LOOP:-1}" = 1 ] && TL=(--text-loop-cats loop)
+        X=(--no-brevity --steps "${W31_STEPS:-30}" --save-every 5 --state-from 5 --off-frac 0.25 --seed "${W31_SEED:-31}"
+           --resume-state "${W31_RESUME:-tinker://deab96f0-da13-5ac5-a320-3226376dd1cd:train:0/weights/w18_full-step60}"
+           --prompts "$W31_PROMPTS" --prompts-per-step "$W31_PPS" --cat-frac "$W31_FRAC"
+           --anchors "${W31_ANCHORS:-$LAB/anchors/wide_all.jsonl}" --anchor-n 16 --anchor-part answer
+           --anchor-weight 1.0 "${TL[@]}") ;;
     w14_ctrl)      MODE=free; X=(--no-brevity --steps 40 --save-every 5 --off-frac 0.25) ;;
     # W16: final run on the wide file (build_wide_train.py: lab file + harmless pool rows the plain
     # path renders faithfully). w15_anchor_ans recipe, 32 prompts per step, 80 steps, two seeds.
@@ -146,6 +168,8 @@ for ARM in "$@"; do
                                  --anchor-part "$ANCHOR_PART" --seed 1) ;;
     *) echo "unknown arm $ARM"; exit 1 ;;
   esac
+  # DRY_RUN=1: print the command line and launch nothing.
+  if [ "${DRY_RUN:-0}" = 1 ]; then printf '%q ' "$HERE/run_arm_live.sh" "$ARM" "$MODE" "${COMMON[@]}" "${X[@]}"; echo; continue; fi
   nohup "$HERE/run_arm_live.sh" "$ARM" "$MODE" "${COMMON[@]}" "${X[@]}" > "$LAB/logs/arm_$ARM.out" 2>&1 &
   echo "$(date '+%H:%M') launched $ARM ($MODE)" | tee -a "$LAB/status.txt"
 done

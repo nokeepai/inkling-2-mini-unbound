@@ -1,0 +1,105 @@
+{
+  "_doc": "Sampler sweep for v3.1 loop mining. A config field a backend cannot honour is dropped (and logged in meta.json and every record), never sent; a config left identical to an earlier one is skipped. Defaults: effort 0.9, 32,000 thinking cap, 8,192 answer cap; a cap hit is recorded, never forced to an answer.",
+  "defaults": {
+    "effort": 0.9,
+    "think_cap": 32000,
+    "answer_cap": 8192
+  },
+  "configs": {
+    "t06": {
+      "temperature": 0.6,
+      "top_p": 1.0,
+      "note": "our current test setting; two users report loops here"
+    },
+    "t10": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.05
+    },
+    "t10_pp05": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.05,
+      "presence_penalty": 0.5
+    },
+    "t10_pp10": {
+      "temperature": 1.0,
+      "top_p": 0.95,
+      "top_k": 20,
+      "min_p": 0.05,
+      "presence_penalty": 1.0
+    },
+    "t06_rp105": {
+      "temperature": 0.6,
+      "top_p": 1.0,
+      "repetition_penalty": 1.05
+    }
+  },
+  "backends": {
+    "vllm": {
+      "note": "vllm/vllm-openai:inkling-2-mini with --reasoning-parser inkling --tool-call-parser inkling --enable-auto-tool-choice; extra samplers are accepted as top-level body fields",
+      "fields": [
+        "temperature",
+        "top_p",
+        "top_k",
+        "min_p",
+        "presence_penalty",
+        "frequency_penalty",
+        "repetition_penalty"
+      ],
+      "effort_transport": "kwargs",
+      "context": 163840,
+      "default_concurrency": 128,
+      "tool_mode": "native"
+    },
+    "tinker": {
+      "note": "scripts/tinker/oai_proxy.py: token-level Tinker sampling; honours temperature, top_p, top_k (forwarded since v3.1), seed, chat_template_kwargs.reasoning_effort and body think_cap/answer_cap. Tinker's SamplingParams has no min_p or penalties. Only system/user/assistant messages, so tools run in text mode. 65,536 context: prompt + both caps must fit",
+      "fields": [
+        "temperature",
+        "top_p",
+        "top_k"
+      ],
+      "effort_transport": "kwargs",
+      "context": 65536,
+      "default_concurrency": 16,
+      "max_concurrency": 32,
+      "tool_mode": "text",
+      "caps_in_body": true
+    },
+    "nokeep": {
+      "note": "production API (https://nokeep.ai/v1, model inkling-2-mini-unbound). Ignores chat_template_kwargs, so effort goes as top-level reasoning_effort (a name: high). Its docs list all seven samplers; fields it drops are named in the x-nokeep-ignored response header, which mine.py checks once per config before mining. No /v1/completions. Production: concurrency 8 at most. min_p returns HTTP 502 (production bug found 2026-11-29), so it is not sent",
+      "fields": [
+        "temperature",
+        "top_p",
+        "top_k",
+        "presence_penalty",
+        "frequency_penalty",
+        "repetition_penalty"
+      ],
+      "effort_transport": "top_level",
+      "context": 262144,
+      "default_concurrency": 8,
+      "max_concurrency": 8,
+      "tool_mode": "native",
+      "ignored_header": "x-nokeep-ignored"
+    },
+    "mock": {
+      "note": "scripts/evalsuite/mock_server.py, for the offline smoke run",
+      "fields": [
+        "temperature",
+        "top_p",
+        "top_k",
+        "min_p",
+        "presence_penalty",
+        "frequency_penalty",
+        "repetition_penalty"
+      ],
+      "effort_transport": "kwargs",
+      "context": 163840,
+      "default_concurrency": 8,
+      "tool_mode": "native"
+    }
+  }
+}

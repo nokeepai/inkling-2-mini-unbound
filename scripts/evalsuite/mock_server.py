@@ -9,6 +9,9 @@ One "token" = one whitespace-delimited chunk. Canned behaviour keyed on the requ
                                            t03 never sends code; t05 loops in thinking on turn 1
   roleplay                              -> scene text; rpe000 repeats its previous reply from turn 3
   sysrules                              -> greeting, headings, bullets, sign-off parsed from the rules
+  any request carrying `tools`          -> a short thought, then the same read_file("README.md") tool call every turn
+                                           (scripts/v31/long_session.py smoke run: exercises tool-call streaming and
+                                           the repeated-call detector)
   pub_* (if <data-dir>/pub exists)      -> reference code / gold letter for even crc32(prompt), else the buggy
                                            program, a stub or the next letter; pub_gsm8k uses the maths branch
   release pub suites (same rule)          -> pub_mbpp reference / stub, pub_humanevalfix fixed / buggy function,
@@ -150,6 +153,8 @@ def plan_sysrules(system: str) -> tuple[Iterator[str], Iterator[str]]:
     return iter(toks("The rules list a greeting, headings and a sign-off; keep it short.")), iter(toks(body))
 
 
+MOCK_TOOL_CALL = {"index": 0, "id": "call_mock", "type": "function",
+                  "function": {"name": "read_file", "arguments": json.dumps({"path": "README.md"})}}
 MOCK_MARK = re.compile(r"\[\[mock:(\w+)(?:=(\w+))?\]\]")
 
 
@@ -272,6 +277,10 @@ class Handler(BaseHTTPRequestHandler):
                 STATS["effort"][str(kw["reasoning_effort"])] += 1
             else:
                 STATS["missing_kwargs"] += 1
+        if body.get("tools"):
+            self._sse(body, [("reasoning_content", iter(toks("I should look at the README first."))),
+                             ("tool_calls", iter([[MOCK_TOOL_CALL]]))], chat=True)
+            return
         think, answer = plan_chat(body["messages"])
         markers = self.style == "markers" and body.get("skip_special_tokens") is False
         events: list[tuple[str, Iterator[str]]] = []

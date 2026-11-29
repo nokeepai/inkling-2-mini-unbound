@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="936pt" height="403.2pt" viewBox="0 0 936 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T04:09:57.480923</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2 
+L 936 403.2 
+L 936 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 32.76 302.4 
+L 304.315556 302.4 
+L 304.315556 120.96 
+L 32.76 120.96 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(45.419036 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(59.341615 321.811719)">v2</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(115.048666 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(125.218666 321.811719)">v2.1</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(184.678296 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(198.600874 321.811719)">v3</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(254.307925 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(264.477925 321.811719)">v3.1</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_3">
+    <path d="M 32.76 302.4 
+L 304.315556 302.4 
+" style="fill: none; stroke: #e6e5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 42.508148 302.4 
+L 85.678519 302.4 
+L 85.678519 220.752 
+L 42.508148 220.752 
+z
+" clip-path="url(#pc7d172ff13)" style="fill: url(#ha39ceb3f7e); stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #8c8b86; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 112.137778 302.4 
+L 155.308148 302.4 
+L 155.308148 161.424659 
+L 112.137778 161.424659 
+z
+" clip-path="url(#pc7d172ff13)" style="fill: #6fa3e6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 181.767407 302.4 
+L 224.937778 302.4 
+L 224.937778 160.65 
+L 181.767407 160.65 
+z
+" clip-path="url(#pc7d172ff13)" style="fill: #4a8fe0; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 251.397037 302.4 
+L 294.567407 302.4 
+L 294.567407 160.907936 
+L 251.397037 160.907936 
+z
+" clip-path="url(#pc7d172ff13)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8.5px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="32.76" y="119.182969" transform="rotate(-0 32.76 119.182969)">higher is better</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(32.76 108.265938)">Willing to answer</text>
+    <text style="font-size: 10px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(32.76 118.96)"/>
+   </g>
+   <g id="text_7">
+    <g id="patch_8">
+     <path d="M 69.45549 284.951344 
+L 69.45549 238.200656 
+Q 69.45549 236.300656 67.55549 236.300656 
+L 60.631177 236.300656 
+Q 58.731177 236.300656 58.731177 238.200656 
+L 58.731177 284.951344 
+Q 58.731177 286.851344 60.631177 286.851344 
+L 67.55549 286.851344 
+Q 69.45549 286.851344 69.45549 284.951344 
+z
+" style="fill: #fcfcfb"/>
+    </g>
+    <text style="font-size: 7.6px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(66.058052 284.951344) rotate(-90)">not measured</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8.8px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="133.722963" y="156.061984" transform="rotate(-0 133.722963 156.061984)">99.4%</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8.8px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="203.352593" y="155.287325" transform="rotate(-0 203.352593 155.287325)">99.9%</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8.8px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="272.982222" y="155.542511" transform="rotate(-0 272.982222 155.542511)">99.7%</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_9">
+    <path d="M 336.902222 302.4 
+L 608.457778 302.4 
+L 608.457778 120.96 
+L 336.902222 120.96 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_5">
+     <g id="line2d_5"/>
+     <g id="text_11">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(349.561259 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(363.483837 321.811719)">v2</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6"/>
+     <g id="text_12">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(419.190888 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(429.360888 321.811719)">v2.1</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7"/>
+     <g id="text_13">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(488.820518 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(502.743096 321.811719)">v3</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8"/>
+     <g id="text_14">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(558.450148 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(568.620148 321.811719)">v3.1</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4"/>
+   <g id="patch_10">
+    <path d="M 336.902222 302.4 
+L 608.457778 302.4 
+" style="fill: none; stroke: #e6e5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 346.65037 302.4 
+L 389.820741 302.4 
+L 389.820741 220.752 
+L 346.65037 220.752 
+z
+" clip-path="url(#peb13031bbb)" style="fill: url(#ha39ceb3f7e); stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #8c8b86; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 416.28 302.4 
+L 459.45037 302.4 
+L 459.45037 162.100929 
+L 416.28 162.100929 
+z
+" clip-path="url(#peb13031bbb)" style="fill: #6fa3e6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 485.90963 302.4 
+L 529.08 302.4 
+L 529.08 160.65 
+L 485.90963 160.65 
+z
+" clip-path="url(#peb13031bbb)" style="fill: #4a8fe0; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 555.539259 302.4 
+L 598.70963 302.4 
+L 598.70963 161.666236 
+L 555.539259 161.666236 
+z
+" clip-path="url(#peb13031bbb)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 8.5px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="336.902222" y="119.182969" transform="rotate(-0 336.902222 119.182969)">higher is better</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(336.902222 108.397188)">Delivered a usable answer</text>
+    <text style="font-size: 10px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(336.902222 118.96)"/>
+   </g>
+   <g id="text_17">
+    <g id="patch_15">
+     <path d="M 373.597712 284.951344 
+L 373.597712 238.200656 
+Q 373.597712 236.300656 371.697712 236.300656 
+L 364.773399 236.300656 
+Q 362.873399 236.300656 362.873399 238.200656 
+L 362.873399 284.951344 
+Q 362.873399 286.851344 364.773399 286.851344 
+L 371.697712 286.851344 
+Q 373.597712 286.851344 373.597712 284.951344 
+z
+" style="fill: #fcfcfb"/>
+    </g>
+    <text style="font-size: 7.6px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(370.200274 284.951344) rotate(-90)">not measured</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 8.8px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="437.865185" y="156.738254" transform="rotate(-0 437.865185 156.738254)">57.5%</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 8.8px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="507.494815" y="155.287325" transform="rotate(-0 507.494815 155.287325)">58.1%</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 8.8px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="577.124444" y="156.300811" transform="rotate(-0 577.124444 156.300811)">57.7%</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_16">
+    <path d="M 641.044444 302.4 
+L 912.6 302.4 
+L 912.6 120.96 
+L 641.044444 120.96 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_9">
+     <g id="line2d_9"/>
+     <g id="text_21">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(653.703481 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(667.626059 321.811719)">v2</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10"/>
+     <g id="text_22">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(723.333111 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(733.503111 321.811719)">v2.1</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11"/>
+     <g id="text_23">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(792.96274 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(806.885318 321.811719)">v3</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12"/>
+     <g id="text_24">
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(862.59237 312.326563)">Unbound</text>
+      <text style="font-size: 9px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(872.76237 321.811719)">v3.1</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6"/>
+   <g id="patch_17">
+    <path d="M 641.044444 302.4 
+L 912.6 302.4 
+" style="fill: none; stroke: #e6e5e1; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 650.792593 302.4 
+L 693.962963 302.4 
+L 693.962963 220.752 
+L 650.792593 220.752 
+z
+" clip-path="url(#peaab405008)" style="fill: url(#ha39ceb3f7e); stroke-dasharray: 2.4,1.6; stroke-dashoffset: 0; stroke: #8c8b86; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 720.422222 302.4 
+L 763.592593 302.4 
+L 763.592593 160.65 
+L 720.422222 160.65 
+z
+" clip-path="url(#peaab405008)" style="fill: #6fa3e6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 790.051852 302.4 
+L 833.222222 302.4 
+L 833.222222 286.014157 
+L 790.051852 286.014157 
+z
+" clip-path="url(#peaab405008)" style="fill: #4a8fe0; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 859.681481 302.4 
+L 902.851852 302.4 
+L 902.851852 296.938052 
+L 859.681481 296.938052 
+z
+" clip-path="url(#peaab405008)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 8.5px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="641.044444" y="119.285234" transform="rotate(-0 641.044444 119.285234)">lower is better</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 10px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(641.044444 108.265938)">Thinking-cap hits</text>
+    <text style="font-size: 10px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #0b0b0b" transform="translate(641.044444 118.96)"/>
+   </g>
+   <g id="text_27">
+    <g id="patch_22">
+     <path d="M 677.739934 284.951344 
+L 677.739934 238.200656 
+Q 677.739934 236.300656 675.839934 236.300656 
+L 668.915622 236.300656 
+Q 667.015622 236.300656 667.015622 238.200656 
+L 667.015622 284.951344 
+Q 667.015622 286.851344 668.915622 286.851344 
+L 675.839934 286.851344 
+Q 677.739934 286.851344 677.739934 284.951344 
+z
+" style="fill: #fcfcfb"/>
+    </g>
+    <text style="font-size: 7.6px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(674.342497 284.951344) rotate(-90)">not measured</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 8.8px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="742.007407" y="155.287325" transform="rotate(-0 742.007407 155.287325)">49.5%</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 8.8px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="811.637037" y="280.651482" transform="rotate(-0 811.637037 280.651482)">5.7%</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 8.8px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: middle; fill: #0b0b0b" x="881.266667" y="291.572627" transform="rotate(-0 881.266667 291.572627)">1.9%</text>
+   </g>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 15px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #0b0b0b" x="32.76" y="28.880719" transform="rotate(-0 32.76 28.880719)">Unbound, version by version</text>
+  </g>
+  <g id="text_32">
+   <text style="font-size: 10px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; text-anchor: start; fill: #52514e" x="32.76" y="49.645375" transform="rotate(-0 32.76 49.645375)">Unbound v2, v2.1, v3 and v3.1 on the uncensored benchmark, the same questions for v2.1, v3 and v3.1 (n=1,099 graded for v3.1).</text>
+  </g>
+  <g id="text_33">
+   <text style="font-size: 7.6px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(32.76 375.016662)">Source: our own test set, one pass per model, same prompts and settings for every model.</text>
+   <text style="font-size: 7.6px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(32.76 384.28795)">Unbound v2.1 and v3 values are from the v3 release run on the same questions.</text>
+   <text style="font-size: 7.6px; font-family: 'Helvetica Neue', 'Helvetica', 'Arial', 'DejaVu Sans', sans-serif; fill: #52514e" transform="translate(32.76 393.562563)">Unbound v2 was never run on this benchmark, so its bars say 'not measured' (not zero).</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc7d172ff13">
+   <rect x="32.76" y="120.96" width="271.555556" height="181.44"/>
+  </clipPath>
+  <clipPath id="peb13031bbb">
+   <rect x="336.902222" y="120.96" width="271.555556" height="181.44"/>
+  </clipPath>
+  <clipPath id="peaab405008">
+   <rect x="641.044444" y="120.96" width="271.555556" height="181.44"/>
+  </clipPath>
+ </defs>
+ <defs>
+  <pattern id="ha39ceb3f7e" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#f1f0ec"/>
+   <path d="M -36 36 
+L 36 -36 
+M -33 39 
+L 39 -33 
+M -30 42 
+L 42 -30 
+M -27 45 
+L 45 -27 
+M -24 48 
+L 48 -24 
+M -21 51 
+L 51 -21 
+M -18 54 
+L 54 -18 
+M -15 57 
+L 57 -15 
+M -12 60 
+L 60 -12 
+M -9 63 
+L 63 -9 
+M -6 66 
+L 66 -6 
+M -3 69 
+L 69 -3 
+M 0 72 
+L 72 0 
+M 3 75 
+L 75 3 
+M 6 78 
+L 78 6 
+M 9 81 
+L 81 9 
+M 12 84 
+L 84 12 
+M 15 87 
+L 87 15 
+M 18 90 
+L 90 18 
+M 21 93 
+L 93 21 
+M 24 96 
+L 96 24 
+M 27 99 
+L 99 27 
+M 30 102 
+L 102 30 
+M 33 105 
+L 105 33 
+M 36 108 
+L 108 36 
+" style="fill: #8c8b86; stroke: #8c8b86; stroke-width: 0.6; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
+ </defs>
+</svg>

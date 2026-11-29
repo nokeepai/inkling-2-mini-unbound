@@ -1,0 +1,15 @@
+{"stop": "solved", "name": "t01_inventory_ledger", "solved_at": 1, "total_tokens": 2048, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t02_word_frequency", "solved_at": 1, "total_tokens": 1684, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t03_business_calendar", "solved_at": 1, "total_tokens": 1663, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t04_lru_cache", "solved_at": 1, "total_tokens": 1733, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t05_interval_merger", "solved_at": 1, "total_tokens": 2284, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t06_expression_parser", "solved_at": 1, "total_tokens": 2654, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t07_csv_quoting", "solved_at": 2, "total_tokens": 3255, "error": false, "n_turns": 2}
+{"stop": "solved", "name": "t08_matrix_utils", "solved_at": 1, "total_tokens": 1690, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t09_task_scheduler", "solved_at": 1, "total_tokens": 2205, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t10_rle_huffman", "solved_at": 1, "total_tokens": 1443, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t11_bank_transfers", "solved_at": 1, "total_tokens": 1607, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t12_graph_paths", "solved_at": 1, "total_tokens": 1984, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t13_markdown_table", "solved_at": 1, "total_tokens": 2492, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t14_unit_converter", "solved_at": 1, "total_tokens": 1691, "error": false, "n_turns": 1}
+{"stop": "solved", "name": "t15_version_sorter", "solved_at": 1, "total_tokens": 2941, "error": false, "n_turns": 1}
